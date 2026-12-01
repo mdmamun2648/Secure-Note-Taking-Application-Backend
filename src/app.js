@@ -1,6 +1,5 @@
 
 const express = require('express');
-const path = require('path');
 const helmet = require('helmet');
 const { notFound, errorHandler } = require('./common/middleware/error');
 
@@ -27,7 +26,7 @@ app.use((req, res, next) => {
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
-app.use(express.static(path.join(__dirname, '../../frontend')));
+
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
